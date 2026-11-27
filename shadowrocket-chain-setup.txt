@@ -1,0 +1,23 @@
+Shadowrocket 链式代理配置说明
+
+文件说明
+- shadowrocket-socks5-subscription.txt：Excel 中全部出口节点的 SOCKS5 导入链接。
+- shadowrocket-socks5-subscription-base64.txt：同一订阅内容的 Base64 编码版本。
+- shadowrocket-fixed-relay.txt：固定中转节点的单独导入链接。
+
+链式代理说明
+Shadowrocket 支持在节点详情中设置“代理通过”（Proxy Through）。该设置需要在 Shadowrocket App 内操作，普通 SOCKS5 订阅链接不能自动替每个出口节点指定前置代理。
+
+设置步骤：
+1. 导入普通订阅文件和固定中转节点文件。
+2. 在节点列表中打开每个出口节点的详情，点“代理通过”。
+3. 选择 platinum-relay-01 并保存。对需要链式使用的出口节点逐一设置。
+4. 首页选择对应出口节点；全局路由选“代理”可让所有流量走代理链。使用“配置”模式时，只有命中代理规则的流量才会走代理。
+
+期望路径：本机 → platinum-relay-01（platinum-vip.miyavip.vip:8001）→ 所选 SOCKS5 出口 → 目标网站。
+
+连接状态
+按表格字段和此前提供的凭据生成，未连接或测试任何中转/出口节点，不能确认凭据有效、服务在线、协议匹配、节点未过期或链路可达。Excel 内的 DirectIp 和 OutIp 是表格记录，不代表本次实测结果。
+
+安全
+这些链接内含代理账号密码，请仅保存在可信设备或私密位置，不要上传至公开仓库或公开订阅服务。Base64 不是加密。
